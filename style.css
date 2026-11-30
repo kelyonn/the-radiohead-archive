@@ -419,3 +419,19 @@ html:has(body.sheet-open) { overflow: hidden; scroll-snap-type: none; }
 .mode:hover, .mode:focus-visible, .mode[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); outline: none; }
 @media (max-width: 899px) { .mode { padding: 0.45rem 0.55rem; font-size: 0.6rem; letter-spacing: 0.1em; } }
 @media (max-width: 430px) { .mode { display: none; } }
+
+/* Keyboard focus on the album rail: a visible ring, not only the label reveal. */
+.rail button:focus-visible::after { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+
+/* Reduced motion: main.js already slows the 3D scene and makes scrolling
+   instant; this covers the CSS. Animations run once and land on their final
+   frame, so nothing that fades in stays hidden. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
